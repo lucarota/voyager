@@ -127,6 +127,11 @@ export const NATIVE_HANDLER_BINDINGS: Readonly<Record<string, NativeHandler>> = 
       activate: m.activateChatGptLocalBridge,
     })),
   ),
+  'voyager.multi-account-search': lazyNativeHandler(() =>
+    import('@/features/plugins/builtin/multiAccountSearch').then((m) => ({
+      activate: m.activateMultiAccountSearch,
+    })),
+  ),
   // Bound only where its manifest is listed, or the binding check reports a stray handler.
   ...(isChatGptProUsageSupported()
     ? {

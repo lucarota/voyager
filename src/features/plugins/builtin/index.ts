@@ -36,6 +36,7 @@ import { GEMINI_TIMELINE_MANIFEST } from './geminiTimelineManifest';
 import { GEMINI_USAGE_STATUS_MANIFEST } from './geminiUsageStatusManifest';
 import { GEMINI_WATERMARK_DOWNLOAD_MANIFEST } from './geminiWatermarkDownloadManifest';
 import { GEMINI_WATERMARK_PREVIEW_MANIFEST } from './geminiWatermarkPreviewManifest';
+import { MULTI_ACCOUNT_SEARCH_MANIFEST } from './multiAccountSearch/manifest';
 import { timelineManifest } from './timelineManifest';
 import { VISUAL_EFFECTS_MANIFEST } from './visualEffectsManifest';
 
@@ -61,6 +62,7 @@ export const CHATGPT_CONVERSATION_ID_ATTRIBUTE = 'data-chatgpt-selection-convers
  */
 export const BUILTIN_PLUGINS: readonly PluginManifest[] = [
   VISUAL_EFFECTS_MANIFEST,
+  MULTI_ACCOUNT_SEARCH_MANIFEST,
   GEMINI_BATCH_DELETE_MANIFEST,
   AISTUDIO_BATCH_DELETE_MANIFEST,
   {

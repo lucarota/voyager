@@ -1,0 +1,48 @@
+html {
+  min-inline-size: 320px;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.gv-search {
+  margin-inline: auto;
+  max-inline-size: 82rem;
+  padding: clamp(1rem, 3vw, 2.25rem);
+}
+
+.gv-search-layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.gv-search-sidebar {
+  position: sticky;
+  inset-block-start: 1.25rem;
+}
+
+.gv-search mark {
+  background: color-mix(in srgb, var(--primary) 26%, transparent);
+  color: inherit;
+  border-radius: 0.2rem;
+  padding-inline: 0.15rem;
+}
+
+@media (max-width: 52rem) {
+  .gv-search-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gv-search-sidebar {
+    position: static;
+  }
+}

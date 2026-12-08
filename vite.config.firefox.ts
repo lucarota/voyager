@@ -67,6 +67,8 @@ export const firefoxManifest = appendFirefoxChangelogResources({
     new Set([
       ...((baseManifest as { permissions?: string[] }).permissions ?? []),
       'unlimitedStorage',
+      'contextualIdentities',
+      'cookies',
     ]),
   ),
   browser_specific_settings: {
@@ -136,6 +138,7 @@ export default mergeConfig(
           sakuraRenderer: resolve(__dirname, 'src/pages/sakuraRenderer/index.html'),
           welcome: resolve(__dirname, 'src/pages/welcome/index.html'),
           library: resolve(__dirname, 'src/pages/library/index.html'),
+          search: resolve(__dirname, 'src/pages/search/index.html'),
         },
       },
     },

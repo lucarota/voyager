@@ -12,6 +12,7 @@ import {
   CHATGPT_HANDOFF_GET_TAB_ID_MESSAGE,
   CHATGPT_HANDOFF_SCHEDULE_EXPIRY_MESSAGE,
 } from '@/features/plugins/builtin/chatgptTemporaryHandoff/storage';
+import { MULTI_SEARCH_MESSAGE_TYPES } from '@/features/plugins/builtin/multiAccountSearch/types';
 import {
   PLUGIN_CATALOG_REFRESH_MESSAGE,
   PLUGIN_SET_SETTING_MESSAGE,
@@ -194,6 +195,7 @@ const HANDLED_BACKGROUND_MESSAGE_TYPES = new Set([
   'gv.bridge.blob.create',
   'gv.bridge.blob.write',
   'gv.bridge.blob.commit',
+  ...MULTI_SEARCH_MESSAGE_TYPES,
 ]);
 
 export function isHandledBackgroundRuntimeMessage(message: unknown): boolean {

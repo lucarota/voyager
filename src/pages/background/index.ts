@@ -3,6 +3,7 @@ import { getVoyagerBuildTarget } from '@/core/utils/browser';
 import { startRemoteAnnouncementBackgroundService } from '@/features/announcements/background';
 import { registerWelcomePageOnInstall } from '@/features/onboarding/welcomePage';
 import { startChatGptTemporaryHandoffBackgroundService } from '@/features/plugins/builtin/chatgptTemporaryHandoff/background';
+import { registerMultiSearchCommands } from '@/features/plugins/builtin/multiAccountSearch/background';
 import { HostCatalogRefresher } from '@/features/plugins/remote/hostCatalogRefresh';
 import { createStarStore } from '@/features/savedLibrary/starStore';
 import { startStorageQuotaWarningBackgroundService } from '@/features/storageQuotaWarning/background';
@@ -51,6 +52,7 @@ if (import.meta.env.VOYAGER_DEV_AUTO_RELOAD) startDevAutoReload();
 // only ever ask; this decides (interval, switch, backoff, single flight).
 const hostCatalogRefresher = new HostCatalogRefresher();
 startChatGptTemporaryHandoffBackgroundService();
+registerMultiSearchCommands();
 startStorageQuotaWarningBackgroundService();
 startResearchPackOwner();
 startQueueOwners();

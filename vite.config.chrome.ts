@@ -189,6 +189,7 @@ export default mergeConfig(
           // references it, so it must be a build input of its own.
           welcome: resolve(__dirname, 'src/pages/welcome/index.html'),
           library: resolve(__dirname, 'src/pages/library/index.html'),
+          search: resolve(__dirname, 'src/pages/search/index.html'),
         },
       },
     },

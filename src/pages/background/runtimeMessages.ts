@@ -7,6 +7,7 @@ import {
   isChatGptHandoffExpiryMessage,
 } from '@/features/plugins/builtin/chatgptTemporaryHandoff/background';
 import { CHATGPT_HANDOFF_GET_TAB_ID_MESSAGE } from '@/features/plugins/builtin/chatgptTemporaryHandoff/storage';
+import { handleMultiSearchRuntimeMessage } from '@/features/plugins/builtin/multiAccountSearch/background';
 
 import { createCatalogOutlineMessageHandler } from './catalogOutlineMessages';
 import { handleHighlightRuntimeMessage } from './highlightMessages';
@@ -159,6 +160,11 @@ export function registerBackgroundRuntimeMessages(owners: {
         const syncResponse = owners.handleCloudSyncMessage(message, sender);
         if (syncResponse) {
           sendResponse(await syncResponse);
+          return;
+        }
+        const multiSearchResponse = handleMultiSearchRuntimeMessage(message, sender);
+        if (multiSearchResponse) {
+          sendResponse(await multiSearchResponse);
           return;
         }
       } catch (e) {

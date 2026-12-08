@@ -1,8 +1,11 @@
 import type { ComponentProps, ReactNode } from 'react';
 
+import { Search } from 'lucide-react';
+
 import { DarkModeToggle } from '@/components/DarkModeToggle';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { VoyagerWordmark } from '@/components/VoyagerWordmark';
+import { MULTI_SEARCH_MESSAGES } from '@/features/plugins/builtin/multiAccountSearch/types';
 import type { TranslationKey } from '@/utils/translations';
 
 import { ThemeColorButton } from './ThemeColorButton';
@@ -20,6 +23,10 @@ export function PopupHeader({
   t: (key: TranslationKey) => string;
   children?: ReactNode;
 }) {
+  const openMultiSearch = () => {
+    void chrome.runtime?.sendMessage?.({ type: MULTI_SEARCH_MESSAGES.openPage })?.catch(() => {});
+  };
+
   return (
     <header
       data-popup-header
@@ -30,6 +37,15 @@ export function PopupHeader({
           <VoyagerWordmark label={t('extName')} height={18} />
         </h1>
         <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={openMultiSearch}
+            title="Multi-Account AI Search (Ctrl+Shift+.)"
+            aria-label="Multi-Account AI Search"
+            className="text-muted-foreground hover:bg-accent hover:text-foreground inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors"
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+          </button>
           <DarkModeToggle />
           <ThemeColorButton {...themePicker} />
           <LanguageSwitcher />
